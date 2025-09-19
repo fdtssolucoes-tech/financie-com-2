@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Mortgage Refinance Design System */
+
+@layer base {
+  :root {
+    /* Core Brand Colors - Navy and Gold Theme */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    
+    /* Navy Blue Primary */
+    --primary: 222 47% 11%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 222 47% 25%;
+    --primary-dark: 222 67% 8%;
+    
+    /* Gold Accent */
+    --accent: 43 96% 56%;
+    --accent-foreground: 222 47% 11%;
+    --accent-light: 43 96% 70%;
+    --accent-dark: 43 96% 45%;
+    
+    /* Trust Colors */
+    --trust-green: 162 76% 36%;
+    --trust-green-foreground: 0 0% 98%;
+    
+    /* Professional Grays */
+    --secondary: 210 15% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 15% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Cards and Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Interactive Elements */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --radius: 0.5rem;
+    
+    /* Professional Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent-dark)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 50%, hsl(var(--accent-dark)) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--secondary)));
+    
+    /* Professional Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.1);
+    --shadow-accent: 0 8px 25px -8px hsl(var(--accent) / 0.3);
+    --shadow-card: 0 4px 15px -4px hsl(var(--primary) / 0.1);
+    
+    /* Smooth Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 0 0% 98%;
+    
+    --primary: 43 96% 56%;
+    --primary-foreground: 222 47% 11%;
+    --primary-light: 43 96% 70%;
+    --primary-dark: 43 96% 45%;
+    
+    --accent: 222 47% 25%;
+    --accent-foreground: 0 0% 98%;
+    --accent-light: 222 47% 35%;
+    --accent-dark: 222 47% 15%;
+    
+    --secondary: 222 47% 8%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 65%;
+    
+    --card: 222 47% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 0 0% 98%;
+    
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 43 96% 56%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair font-semibold;
+  }
+}
+
+@layer components {
+  /* Professional Button Variants */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-primary-light text-primary-foreground hover:from-primary-dark hover:to-primary shadow-elegant transition-all duration-300 ease-out;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-accent-dark to-accent text-accent-foreground hover:from-accent hover:to-accent-light shadow-accent transition-all duration-300 ease-out;
+  }
+
+  .btn-hero {
+    @apply bg-gradient-to-r from-accent to-accent-light text-accent-foreground hover:from-accent-dark hover:to-accent transform hover:scale-105 shadow-accent transition-all duration-300 ease-out;
+  }
+
+  .btn-trust {
+    @apply bg-trust-green text-trust-green-foreground hover:bg-trust-green/90 shadow-card transition-all duration-300 ease-out;
+  }
+
+  /* Professional Cards */
+  .card-elevated {
+    @apply bg-card border border-border shadow-card hover:shadow-elegant transition-all duration-300 ease-out;
+  }
+
+  .card-feature {
+    @apply bg-gradient-to-br from-card to-secondary border border-border shadow-card hover:shadow-elegant transition-all duration-300 ease-out;
+  }
+
+  /* Professional Text Styles */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  .text-hero {
+    @apply text-4xl md:text-6xl font-playfair font-bold leading-tight;
+  }
+
+  .text-section {
+    @apply text-2xl md:text-3xl font-playfair font-semibold;
+  }
+
+  .text-subsection {
+    @apply text-xl md:text-2xl font-playfair font-medium;
+  }
+
+  /* Professional Layout */
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Professional Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
